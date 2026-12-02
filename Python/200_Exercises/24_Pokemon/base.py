@@ -1,8 +1,11 @@
 import requests
 
-pokemon = requests.get("https://pokeapi.co/api/v2/pokemon/pikachu").json()
+pokemon_name = (input("Ënter the name of the Pokemon you want to learn about: ").strip().lower())
 
-# Use this JSON formatter to better visualize the JSON from the Pokemon website
-# https://jsonformatter.org/json-viewer
+pokemon = requests.get(f"https://pokeapi.co/api/v2/pokemon/{pokemon_name}").json()
 
-print(pokemon["name"])
+print(pokemon["id"])
+print(pokemon["types"][0]["type"]["name"])
+print(pokemon["base_experience"])
+print(pokemon["abilities"][0]["ability"]["name"])
+print(pokemon["stats"][0]["base_stat"])
